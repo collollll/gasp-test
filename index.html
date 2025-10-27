@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+      integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"
+      integrity="sha512-P2IDYZfqSwjcSjX0BKeNhwRUH8zRPGlgcWl5n6gBLzdi4Y5/0O4zaXrtO4K9TZK6Hn1BenYpKowuCavNandERg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+  </head>
+  <body>
+    <div id="visual">
+      <img src="img/main_visual_1.jpg" alt="" />
+      <h2>
+        <span>Our Story</span>우리의 삶이 건강해지고<br />
+        당신의 비지니스가 더 성장하는 스토리
+      </h2>
+    </div>
+    <div id="container">
+      <section class="infoProject">
+        <div class="inner">
+          <div class="imgBox"><img src="img/sec2_bg_300.jpg" alt="" /></div>
+          <div class="textBox">
+            <p class="title">푸드서비스</p>
+            <p class="text">산업을 선도하는 혁신적 시도로 지켜옴</p>
+            <p class="title">푸드서비스</p>
+            <p class="text">산업을 선도하는 혁신적 시도로 지켜옴</p>
+            <p class="title">푸드서비스</p>
+            <p class="text">산업을 선도하는 혁신적 시도로 지켜옴</p>
+            <p cpass="title">푸드서비스</p>
+            <p class="text">산업을 선도하는 혁신적 시도로 지켜옴</p>
+          </div>
+        </div>
+      </section>
+      <section class="con02">
+        <div class="image">
+          <!-- <img src="" alt=""> -->
+          <img src="/img/sunset-3563484_1280.jpg" alt="" />
+        </div>
+        <div class="info">
+          <h2>Daebang<br />Undustry</h2>
+          <p>
+            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Reiciendis
+            explicabo quidem obcaecati asperiores quis quo aliquid commodi
+            cumque odit harum, assumenda error. Sint nihil earum dignissimos
+            inventore quisquam, totam iure!
+          </p>
+          <p>
+            Box 구조와 전체적인 레이아웃 제작에 대한 이해 및 실력 향상을 위해
+            국내 기업 사이트 중 트렌드에 맞고 인터렉션 구현이 화려하며
+            비주얼적으로 탁월한 웹사이트를 선정하여 Clone Coding으로 퍼블리싱
+            실력을 키우기 위해 노력하였습니다.
+          </p>
+          <ul>
+            <li>Html CSS MarkUp</li>
+            <li>JQuery JavaScript</li>
+            <li>PC Web</li>
+          </ul>
+        </div>
+      </section>
+      <section class="con03">
+        <div class="image">
+          <!-- <img src="" alt=""> -->
+          <img src="/img/tram-9296118_1280.jpg" alt="" />
+        </div>
+        <div class="info">
+          <h2>Daebang<br />Undustry</h2>
+          <p>
+            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Reiciendis
+            explicabo quidem obcaecati asperiores quis quo aliquid commodi
+            cumque odit harum, assumenda error. Sint nihil earum dignissimos
+            inventore quisquam, totam iure!
+          </p>
+          <p>
+            Box 구조와 전체적인 레이아웃 제작에 대한 이해 및 실력 향상을 위해
+            국내 기업 사이트 중 트렌드에 맞고 인터렉션 구현이 화려하며
+            비주얼적으로 탁월한 웹사이트를 선정하여 Clone Coding으로 퍼블리싱
+            실력을 키우기 위해 노력하였습니다.
+          </p>
+          <ul>
+            <li>Html CSS MarkUp</li>
+            <li>JQuery JavaScript</li>
+            <li>PC Web</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+    <script>
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: "#visual",
+            start: "top top",
+            bottom: "bottom 50%",
+            scrub: 2,
+            pin: true,
+            // markers: true,
+          },
+        })
+        .to("#visual img", { scale: 0.7, opacity: 0.5, borderRadius: 30 }, 0)
+        .to("#visual h2", { fontSize: "3.5vw", opacity: 1 }, 0);
+
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: ".infoProject .imgBox",
+          start: "top 50%",
+          toggleClass: "active",
+          // markers: true,
+        },
+      });
+
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: ".infoProject .textBox",
+          start: "top 50%",
+          toggleClass: "left",
+          // markers: true,
+        },
+      });
+
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: ".con02 .image",
+            start: "-10% 35%",
+            end: "50% 70%",
+            scrub: 2,
+            // markers: true,
+          },
+        })
+        .fromTo(
+          ".con02 .image img",
+          { x: "-200%", rotate: 360 },
+          { x: 0, rotate: 0 }
+        );
+
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: ".con03 .image",
+            start: "-10% 35%",
+            end: "50% 70%",
+            scrub: 2,
+            // markers: true,
+          },
+        })
+        .fromTo(
+          ".con03 .image img",
+          { x: "-200%", scale: 0.2 },
+          { x: 0, scale: 1 }
+        );
+
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: ".con02",
+            start: "top 30%",
+            markers: true,
+          },
+        })
+        .fromTo(
+          ".con02 .info h2",
+          { opacity: 0, y: 100 },
+          { opacity: 1, y: 0 },
+          0.2
+        )
+        .fromTo(
+          ".con02 .info p:nth-child(2)",
+          { opacity: 0, y: 100 },
+          { opacity: 1, y: 0 },
+          0.5
+        )
+        .fromTo(
+          ".con02 .info p:nth-child(3)",
+          { opacity: 0, y: 100 },
+          { opacity: 1, y: 0 },
+          0.8
+        )
+        .fromTo(
+          ".con02 .info ul",
+          { opacity: 0, y: 100 },
+          { opacity: 1, y: 0 },
+          1.1
+        );
+
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: ".con03",
+            start: "top 30%",
+            markers: true,
+          },
+        })
+        .fromTo(
+          ".con03 .info h2",
+          { opacity: 0, x: 100 },
+          { opacity: 1, x: 0 },
+          0.2
+        )
+        .fromTo(
+          ".con03 .info p:nth-child(2)",
+          { opacity: 0, x: 100 },
+          { opacity: 1, x: 0 },
+          0.5
+        )
+        .fromTo(
+          ".con03 .info p:nth-child(3)",
+          { opacity: 0, x: 100 },
+          { opacity: 1, x: 0 },
+          0.8
+        )
+        .fromTo(
+          ".con03 .info ul",
+          { opacity: 0, x: 100 },
+          { opacity: 1, x: 0 },
+          1.1
+        );
+    </script>
+  </body>
+</html>
